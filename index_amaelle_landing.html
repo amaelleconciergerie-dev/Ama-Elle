@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Conciergerie Airbnb à Nice – Ama Elle Conciergerie</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ama Elle Conciergerie gère vos locations courte durée à Nice et sur la Côte d’Azur : création d’annonce, communication voyageurs, ménage hôtelier, optimisation des revenus, conformité légale. Estimation gratuite de vos revenus Airbnb en 24h.">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      line-height:1.6;color:#3b2b20;background-color:#fffdf8
+    }
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    :root{
+      --bg-main:#fffdf8;
+      --accent:#ffbd59;
+      --accent-strong:#ff7520;
+      --accent-soft:#ffe6c4;
+      --terracotta:#8e6944;
+      --coral:#ff5757;
+      --text-main:#3b2b20;
+      --text-muted:#8a7b6f;
+      --border-soft:#f1e5d8;
+      --shadow-soft:0 14px 30px rgba(0,0,0,.06);
+      --radius-card:18px;
+      --max-width:1120px
+    }
+    .page-wrapper{min-height:100vh;display:flex;flex-direction:column}
+    main{flex:1}
+    .container{width:100%;max-width:var(--max-width);margin:0 auto;padding:0 1.5rem}
+    section{padding:4.5rem 0}
+    header{
+      position:sticky;top:0;z-index:20;
+      background:rgba(255,253,248,.96);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(241,229,216,.7)
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:.8rem 1.5rem;max-width:var(--max-width);margin:0 auto
+    }
+    .logo{display:flex;align-items:center;gap:.5rem;font-family:"Georgia","Times New Roman",serif;font-size:1.1rem}
+    .logo span{font-style:italic}
+    .nav-links{display:flex;align-items:center;gap:1.2rem;font-size:.95rem;color:var(--text-muted)}
+    .nav-links a:hover{color:var(--terracotta)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:.8rem 1.6rem;border-radius:999px;border:none;
+      cursor:pointer;font-weight:600;font-size:.98rem;
+      transition:transform .1s ease,box-shadow .1s ease,background .15s ease;
+      white-space:nowrap
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent-strong),var(--coral));
+      color:#fff;box-shadow:0 10px 24px rgba(255,117,32,.35)
+    }
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(255,117,32,.45)}
+    .btn-ghost{background:#fff;color:var(--terracotta);border:1px solid var(--border-soft)}
+    .btn-ghost:hover{background:#fff2e2}
+    .hero{padding:5rem 0 4rem}
+    .hero-inner{
+      display:grid;
+      grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+      gap:3rem;align-items:center
+    }
+    .hero-kicker{
+      text-transform:uppercase;font-size:.75rem;letter-spacing:.16em;
+      color:var(--terracotta);font-weight:600;margin-bottom:.8rem
+    }
+    .hero-title{
+      font-family:"Georgia","Times New Roman",serif;
+      font-size:clamp(2.2rem,3vw,2.7rem);line-height:1.1;margin-bottom:1.1rem
+    }
+    .hero-subtitle{font-size:1rem;color:#8a7b6f;margin-bottom:1.6rem;max-width:34rem}
+    .hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.4rem}
+    .hero-note{font-size:.85rem;color:#8a7b6f}
+    .hero-badges{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.2rem;font-size:.85rem}
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:.3rem;
+      padding:.45rem .9rem;border-radius:999px;background:#fff;
+      border:1px solid var(--border-soft);box-shadow:0 8px 18px rgba(0,0,0,.03)
+    }
+    .hero-badge-dot{width:6px;height:6px;border-radius:999px;background:var(--accent-strong)}
+    .hero-media{position:relative}
+    .hero-card{
+      border-radius:26px;overflow:hidden;box-shadow:var(--shadow-soft);
+      background:linear-gradient(135deg,#fff9f3,#ffe7cf);padding:.9rem
+    }
+    .hero-photo{
+      border-radius:22px;min-height:260px;
+      background-image:url("https://images.pexels.com/photos/6585763/pexels-photo-6585763.jpeg?auto=compress&cs=tinysrgb&w=1200");
+      background-size:cover;background-position:center
+    }
+    .hero-stats{
+      position:absolute;left:-.4rem;bottom:.4rem;
+      background:#fff;border-radius:16px;
+      padding:.75rem 1rem;box-shadow:0 14px 30px rgba(0,0,0,.12);
+      font-size:.78rem;display:flex;flex-direction:column;gap:.35rem
+    }
+    .hero-stats strong{font-size:.9rem}
+    .section-header{max-width:720px;margin:0 auto 2.8rem;text-align:center}
+    .section-kicker{
+      text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;
+      color:var(--terracotta);font-weight:600;margin-bottom:.5rem
+    }
+    .section-title{font-family:"Georgia","Times New Roman",serif;font-size:1.8rem;margin-bottom:.6rem}
+    .section-subtitle{font-size:.95rem;color:#8a7b6f}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.8rem}
+    .card{
+      background:#fff;border-radius:18px;
+      padding:1.4rem 1.5rem;box-shadow:var(--shadow-soft);
+      border:1px solid rgba(241,229,216,.6)
+    }
+    .card-icon{
+      width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+      margin-bottom:.9rem;font-size:1.1rem;background:var(--accent-soft);color:var(--terracotta)
+    }
+    .card-title{font-weight:600;margin-bottom:.4rem}
+    .card-text{font-size:.93rem;color:#8a7b6f}
+    .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem}
+    .step{
+      padding:1.2rem 1.1rem 1.3rem;border-radius:16px;
+      background:#fff;border:1px dashed rgba(214,189,159,.9)
+    }
+    .step-number{
+      width:26px;height:26px;border-radius:999px;
+      background:var(--accent-strong);color:#fff;
+      display:flex;align-items:center;justify-content:center;
+      font-size:.85rem;font-weight:600;margin-bottom:.6rem
+    }
+    .step-title{font-weight:600;font-size:.98rem;margin-bottom:.4rem}
+    .step-text{font-size:.9rem;color:#8a7b6f}
+    .services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem}
+    .services-list{list-style:none;margin-top:.5rem}
+    .services-list li{
+      position:relative;padding-left:1.1rem;
+      font-size:.9rem;color:#8a7b6f;margin-bottom:.35rem
+    }
+    .services-list li::before{
+      content:"•";position:absolute;left:0;top:0;color:var(--accent-strong)
+    }
+    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}
+    .stat-bubble{
+      border-radius:999px;background:#fff5e5;
+      padding:1.1rem 1.3rem;text-align:center;box-shadow:var(--shadow-soft)
+    }
+    .stat-value{font-weight:700;font-size:1.2rem;color:var(--terracotta)}
+    .stat-label{font-size:.85rem;color:#8a7b6f;margin-top:.2rem}
+    .about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem}
+    .about-card{display:flex;gap:1rem;align-items:flex-start}
+    .about-avatar{
+      width:64px;height:64px;border-radius:50%;
+      background:linear-gradient(135deg,#ffe8d0,#ffd2c0);
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;color:var(--terracotta)
+    }
+    .about-name{font-weight:600;margin-bottom:.15rem}
+    .about-role{font-size:.85rem;color:var(--terracotta);margin-bottom:.35rem}
+    .about-text{font-size:.9rem;color:#8a7b6f}
+    .testimonials{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.8rem;align-items:center}
+    .rating-block{
+      border-radius:20px;background:#fff;padding:1.3rem 1.5rem;
+      box-shadow:var(--shadow-soft);border:1px solid var(--border-soft)
+    }
+    .rating-main{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.5rem}
+    .rating-value{font-size:1.7rem;font-weight:700;color:var(--terracotta)}
+    .rating-stars{color:#f9a826;font-size:1.1rem}
+    .rating-meta{font-size:.85rem;color:#8a7b6f}
+    .testimonial-quote{font-style:italic;font-size:.9rem;color:#8a7b6f;margin-top:.7rem}
+    .faq{max-width:800px;margin:0 auto}
+    .faq-item{border-bottom:1px solid var(--border-soft);padding:.9rem 0}
+    .faq-q{font-weight:600;font-size:.98rem}
+    .faq-a{font-size:.9rem;color:#8a7b6f;margin-top:.35rem}
+    .cta-final{
+      background:linear-gradient(135deg,#fff4e5,#ffe3d3);
+      border-radius:26px;padding:2.2rem 2rem;box-shadow:var(--shadow-soft);
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem
+    }
+    .cta-final h2{font-family:"Georgia","Times New Roman",serif;font-size:1.6rem;margin-bottom:.6rem}
+    .cta-text{font-size:.95rem;color:#8a7b6f;margin-bottom:1rem}
+    .contact-infos{font-size:.9rem;color:#3b2b20}
+    .contact-infos p{margin-bottom:.2rem}
+    form{display:grid;gap:.7rem}
+    label{font-size:.85rem;font-weight:500}
+    input,textarea,select{
+      width:100%;padding:.6rem .7rem;border-radius:10px;
+      border:1px solid #ddc8b2;font-size:.9rem;font-family:inherit;
+      background:rgba(255,255,255,.9)
+    }
+    textarea{min-height:90px;resize:vertical}
+    footer{
+      border-top:1px solid var(--border-soft);
+      padding:1.5rem 0 1.4rem;font-size:.8rem;
+      color:#8a7b6f;background:#fffaf5
+    }
+    .footer-inner{
+      max-width:var(--max-width);margin:0 auto;
+      padding:0 1.5rem;display:flex;flex-wrap:wrap;
+      justify-content:space-between;gap:.6rem;align-items:center
+    }
+    .footer-links{display:flex;gap:1rem;flex-wrap:wrap}
+    @media (max-width:900px){
+      .hero-inner,.services-grid,.about-grid,.testimonials,.cta-final{
+        grid-template-columns:minmax(0,1fr)
+      }
+      .hero-stats{position:static;margin-top:.8rem}
+      .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .grid-3{grid-template-columns:minmax(0,1fr)}
+    }
+    @media (max-width:640px){
+      .hero{padding-top:3.8rem}
+      .nav-links{display:none}
+      .steps,.stats-grid{grid-template-columns:minmax(0,1fr)}
+      section{padding:3.2rem 0}
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <header>
+    <nav class="nav">
+      <div class="logo">
+        <span>🗝️</span>
+        <div>
+          <strong>Ama Elle</strong><br><span>Conciergerie</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#pourquoi">Pourquoi nous</a>
+        <a href="#services">Services</a>
+        <a href="#chiffres">Chiffres</a>
+        <a href="#about">Équipe</a>
+        <a href="#contact" class="btn btn-ghost">Estimation gratuite</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <div class="hero-kicker">Conciergerie premium & gestion locative</div>
+          <h1 class="hero-title">
+            Confiez vos locations courte durée à une conciergerie haut de gamme à Nice.
+          </h1>
+          <p class="hero-subtitle">
+            Ama Elle Conciergerie gère vos appartements de A à Z : annonces Airbnb/Booking,
+            communication voyageurs, ménage hôtelier, optimisation tarifaire et démarches légales.
+            Vous profitez des revenus, nous gérons tout le reste.
+          </p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary">Demander mon estimation gratuite</a>
+            <a href="#contact" class="btn btn-ghost">Parler à une experte</a>
+          </div>
+          <div class="hero-note">Réponse sous 24h · 100 % sans engagement</div>
+          <div class="hero-badges">
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>Superhost · 4,92 ★ sur Airbnb
+            </div>
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>Spécialistes Côte d’Azur
+            </div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="hero-card">
+            <div class="hero-photo"></div>
+          </div>
+          <div class="hero-stats">
+            <strong>Côte d’Azur</strong>
+            <span>Jusqu’à 70 % de taux d’occupation moyen sur Airbnb.</span>
+            <span>+11,5 M de touristes en 2024.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="pourquoi">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Pour les propriétaires exigeants</div>
+          <h2 class="section-title">Pourquoi faire appel à Ama Elle Conciergerie ?</h2>
+          <p class="section-subtitle">
+            Nous combinons exigence hôtelière, expertise financière et connaissance fine de la Côte d’Azur
+            pour transformer votre appartement en actif rentable, sans charge mentale.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">€</div>
+            <h3 class="card-title">Plus de revenus, moins de vacances vides</h3>
+            <p class="card-text">
+              Tarification dynamique, suivi des événements locaux et optimisation permanente
+              des calendriers pour maximiser vos revenus locatifs tout en protégeant votre positionnement haut de gamme.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🕊️</div>
+            <h3 class="card-title">Zéro stress, zéro logistique</h3>
+            <p class="card-text">
+              Nous gérons tout : messages voyageurs 7j/7, check-in et check-out, ménage, linge hôtelier,
+              gestion des petites urgences techniques et coordination des intervenants.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📊</div>
+            <h3 class="card-title">Transparence totale</h3>
+            <p class="card-text">
+              Reversement mensuel et relevés clairs : revenus bruts, frais plateformes, commissions, net propriétaire.
+              Vous savez exactement combien vous gagnez, sans frais cachés.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="process">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Mise en gestion</div>
+          <h2 class="section-title">Comment se passe la mise en place ?</h2>
+          <p class="section-subtitle">
+            Un processus simple et structuré, pensé pour vous faire gagner du temps dès le premier jour.
+          </p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-title">Visite & audit de votre logement</div>
+            <p class="step-text">
+              Nous évaluons le potentiel locatif de votre bien et vous conseillons sur les optimisations
+              simples (équipements, déco, confort) pour séduire une clientèle exigeante.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-title">Mise en conformité & annonces</div>
+            <p class="step-text">
+              Accompagnement pour la déclaration en mairie, la taxe de séjour et les obligations.
+              Création d’annonces professionnelles sur Airbnb et Booking avec photos attractives.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-title">Lancement & gestion quotidienne</div>
+            <p class="step-text">
+              Nous pilotons les prix, les calendriers, la communication, le ménage et le linge.
+              Vos voyageurs sont accueillis comme à l’hôtel, vous n’avez rien à gérer.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-title">Suivi des performances</div>
+            <p class="step-text">
+              Chaque mois, vous recevez un suivi détaillé de vos revenus, du taux d’occupation et
+              des avis voyageurs, avec nos recommandations d’amélioration continue.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Gestion clé en main</div>
+          <h2 class="section-title">Ce que nous gérons pour vous</h2>
+          <p class="section-subtitle">
+            Une couverture complète de la chaîne de valeur de la location courte durée,
+            pour une expérience fluide côté propriétaire comme côté voyageur.
+          </p>
+        </div>
+        <div class="services-grid">
+          <div class="card">
+            <h3 class="card-title">Annonces & tarification</h3>
+            <ul class="services-list">
+              <li>Création ou optimisation de vos annonces Airbnb et Booking.</li>
+              <li>Photos professionnelles et description orientée conversion.</li>
+              <li>Tarification évolutive selon la saisonnalité et les événements.</li>
+              <li>Suivi des performances et ajustements réguliers.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Communication & expérience voyageur</h3>
+            <ul class="services-list">
+              <li>Réponses en moins d’1h, 7j/7, en plusieurs langues.</li>
+              <li>Gestion des demandes spéciales et conseils personnalisés.</li>
+              <li>Guides maison, recommandations locales, check-in fluide.</li>
+              <li>Objectif : des séjours 5★ et des avis qui valorisent votre bien.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Ménage & maintenance</h3>
+            <ul class="services-list">
+              <li>Ménage hôtelier après chaque séjour, linge professionnel fourni.</li>
+              <li>Contrôle systématique de l’état du logement.</li>
+              <li>Gestion des petits remplacements (ampoules, piles, etc.).</li>
+              <li>Interventions en urgence avec nos partenaires professionnels.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Légal & administratif</h3>
+            <ul class="services-list">
+              <li>Aide à la déclaration en mairie et obtention du numéro d’enregistrement.</li>
+              <li>Rappels et accompagnement pour la taxe de séjour.</li>
+              <li>Conseils selon le statut du bien (résidence principale/secondaire).</li>
+              <li>Orientation sur les assurances (PNO, RC, protections plateformes).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="chiffres">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Un marché porteur</div>
+          <h2 class="section-title">Les chiffres qui rassurent</h2>
+          <p class="section-subtitle">
+            La Côte d’Azur reste l’une des destinations les plus demandées d’Europe.
+            Une gestion professionnelle vous permet d’en tirer le meilleur, sereinement.
+          </p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-bubble">
+            <div class="stat-value">+11,5 M</div>
+            <div class="stat-label">Touristes sur la Côte d’Azur en 2024.</div>
+          </div>
+          <div class="stat-bubble">
+            <div class="stat-value">70 %</div>
+            <div class="stat-label">Taux d’occupation moyen Airbnb sur la Côte d’Azur.</div>
+          </div>
+          <div class="stat-bubble">
+            <div class="stat-value">50 %</div>
+            <div class="stat-label">Des séjours en PACA se concentrent sur la Côte d’Azur.</div>
+          </div>
+          <div class="stat-bubble">
+            <div class="stat-value">98 %</div>
+            <div class="stat-label">Taux de remplissage atteint sur nos propres biens.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Une équipe experte & humaine</div>
+          <h2 class="section-title">Qui se cache derrière Ama Elle Conciergerie ?</h2>
+          <p class="section-subtitle">
+            Deux profils complémentaires au service d’une même vision :
+            une conciergerie lumineuse, exigeante et profondément humaine.
+          </p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card card">
+            <div class="about-avatar">A</div>
+            <div>
+              <div class="about-name">Anna – Relation client & expérience voyageur</div>
+              <div class="about-role">Hospitalité durable & conciergerie Côte d’Azur</div>
+              <p class="about-text">
+                Formée à l’hospitalité durable au sein du groupe Greenpeace aux États-Unis, puis au sein
+                d’une conciergerie gérant plus de 150 propriétés sur la Côte d’Azur, Anna maîtrise tous
+                les codes d’un séjour 5★ : accueil chaleureux, sens du détail et connaissance des
+                attentes voyageurs internationaux.
+              </p>
+            </div>
+          </div>
+          <div class="about-card card">
+            <div class="about-avatar">S</div>
+            <div>
+              <div class="about-name">Sannah – Gestion & finance</div>
+              <div class="about-role">Investisseuse & optimisation de performances</div>
+              <p class="about-text">
+                Diplômée en finance et investisseuse elle-même, Sannah a géré ses propres biens
+                en location courte durée avec un taux de remplissage supérieur à 98 %. Elle apporte une
+                vision analytique et structurée, centrée sur la rentabilité, la conformité et la
+                tranquillité des propriétaires.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="avis">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Preuves & confiance</div>
+          <h2 class="section-title">Ils nous font déjà confiance</h2>
+          <p class="section-subtitle">
+            Les voyageurs comme les propriétaires reconnaissent notre sérieux, notre réactivité
+            et la qualité de nos logements.
+          </p>
+        </div>
+        <div class="testimonials">
+          <div class="rating-block">
+            <div class="rating-main">
+              <div class="rating-value">4,92</div>
+              <div class="rating-stars">★★★★★</div>
+            </div>
+            <div class="rating-meta">
+              Note globale Airbnb · 39 évaluations · Superhost depuis 2 ans.
+            </div>
+            <p class="testimonial-quote">
+              “Appartement impeccable, communication parfaite, arrivée autonome très simple.
+              Nous reviendrons sans hésiter. L’une de nos meilleures expériences sur Airbnb !”
+            </p>
+            <p class="testimonial-quote">
+              “Propriétaire basé à l’étranger, je peux enfin dormir tranquille : tout est géré,
+              avec un suivi précis de mes revenus chaque mois.”
+            </p>
+          </div>
+          <div>
+            <p class="section-subtitle">
+              Nous pouvons vous partager, sur simple demande, des exemples de relevés mensuels,
+              d’annonces optimisées et d’avis voyageurs obtenus sur les biens que nous gérons.
+            </p>
+            <br>
+            <a href="#contact" class="btn btn-primary">Parler de mon projet</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Questions fréquentes</div>
+          <h2 class="section-title">FAQ propriétaires</h2>
+        </div>
+        <div class="faq">
+          <div class="faq-item">
+            <div class="faq-q">Y a-t-il un engagement de durée minimum ?</div>
+            <div class="faq-a">
+              Non. Nous souhaitons une relation basée sur la confiance et les résultats.
+              Il n’y a pas de durée d’engagement imposée, seulement un préavis raisonnable
+              en cas d’arrêt de la gestion.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Comment sont calculées vos commissions ?</div>
+            <div class="faq-a">
+              Nos commissions varient entre 16 % et 20 % selon la durée du séjour
+              (séjour court, moyen ou long) et sont calculées sur le prix de la nuitée,
+              hors frais de ménage.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Qui paie le ménage ?</div>
+            <div class="faq-a">
+              Les frais de ménage sont facturés au propriétaire en fonction de la surface
+              du bien, et intégrés dans le montant payé par le voyageur.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Qui reçoit l’argent des réservations ?</div>
+            <div class="faq-a">
+              Les revenus sont d’abord versés sur votre propre compte Airbnb ou Booking.
+              Vous gardez le contrôle total. En fin de mois, nous vous adressons la facture
+              de nos services, accompagnée d’un récapitulatif détaillé.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Pouvez-vous m’aider pour les démarches administratives ?</div>
+            <div class="faq-a">
+              Oui, nous vous accompagnons pour la déclaration en mairie, la taxe de séjour
+              et les démarches liées au statut de votre bien (résidence principale ou secondaire).
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Que se passe-t-il en cas de dégradation ?</div>
+            <div class="faq-a">
+              Nous utilisons les dispositifs de protection des plateformes (AirCover, cautions)
+              et gérons les échanges avec le voyageur et la plateforme. Nous pouvons aussi vous
+              orienter vers les assurances les plus adaptées (PNO, RC…).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="container">
+        <div class="cta-final">
+          <div>
+            <h2>Prêt à faire gérer votre appartement en toute sérénité ?</h2>
+            <p class="cta-text">
+              Décrivez-nous votre bien et votre projet : nous vous envoyons une estimation personnalisée
+              de vos revenus potentiels en location courte durée, avec une proposition de gestion sur mesure.
+            </p>
+            <div class="contact-infos">
+              <p><strong>E-mail :</strong> Amaelleconciergerie@outlook.fr</p>
+              <p><strong>Téléphone :</strong> +33 7 80 35 40 89</p>
+              <p><strong>Zones d’intervention :</strong> Nice, Villefranche, Beaulieu, Cagnes, Saint-Laurent-du-Var, Cannes.</p>
+            </div>
+          </div>
+          <div>
+            <form>
+              <div>
+                <label for="name">Nom & prénom</label>
+                <input type="text" id="name" name="name" placeholder="Votre nom complet" required>
+              </div>
+              <div>
+                <label for="email">Adresse e-mail</label>
+                <input type="email" id="email" name="email" placeholder="vous@exemple.com" required>
+              </div>
+              <div>
+                <label for="phone">Téléphone</label>
+                <input type="tel" id="phone" name="phone" placeholder="+33 ...">
+              </div>
+              <div>
+                <label for="address">Adresse du bien</label>
+                <input type="text" id="address" name="address" placeholder="Adresse ou quartier du logement">
+              </div>
+              <div>
+                <label for="type">Type de bien</label>
+                <select id="type" name="type">
+                  <option value="">Sélectionnez...</option>
+                  <option>Studio</option>
+                  <option>T2</option>
+                  <option>T3</option>
+                  <option>T4 et +</option>
+                  <option>Maison / Villa</option>
+                </select>
+              </div>
+              <div>
+                <label for="usage">Utilisation actuelle</label>
+                <select id="usage" name="usage">
+                  <option value="">Sélectionnez...</option>
+                  <option>Résidence principale</option>
+                  <option>Résidence secondaire</option>
+                  <option>Investissement locatif</option>
+                </select>
+              </div>
+              <div>
+                <label for="message">Votre message</label>
+                <textarea id="message" name="message" placeholder="Parlez-nous brièvement de votre projet, de vos attentes et de vos questions."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Recevoir mon estimation gratuite</button>
+              <p class="hero-note">En envoyant ce formulaire, vous acceptez d’être recontacté·e par Ama Elle Conciergerie.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div>© 2025 Ama Elle Conciergerie – Conciergerie haut de gamme · Côte d’Azur</div>
+      <div class="footer-links">
+        <a href="#mentions">Mentions légales</a>
+        <a href="#confidentialite">Politique de confidentialité</a>
+        <a href="#cookies">Cookies</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
